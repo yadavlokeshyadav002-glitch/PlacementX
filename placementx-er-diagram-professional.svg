@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <defs>
+    <style>
+      .page { fill: #ffffff; }
+      .title { font-family: Arial, Helvetica, sans-serif; font-size: 34px; font-weight: 700; fill: #111827; }
+      .subtitle { font-family: Arial, Helvetica, sans-serif; font-size: 16px; fill: #4b5563; }
+      .entity { fill: #ffffff; stroke: #111827; stroke-width: 2.4; rx: 14; filter: url(#shadow); }
+      .entityHeader { rx: 14; }
+      .hUser { fill: #0f766e; }
+      .hJob { fill: #1d4ed8; }
+      .hApplication { fill: #6d28d9; }
+      .hNotification { fill: #b45309; }
+      .headerText { font-family: Arial, Helvetica, sans-serif; font-size: 22px; font-weight: 700; fill: #ffffff; letter-spacing: 0; }
+      .section { font-family: Arial, Helvetica, sans-serif; font-size: 14px; font-weight: 700; fill: #6b7280; }
+      .field { font-family: Arial, Helvetica, sans-serif; font-size: 16px; fill: #111827; }
+      .key { font-family: Arial, Helvetica, sans-serif; font-size: 16px; font-weight: 700; fill: #111827; }
+      .fk { font-family: Arial, Helvetica, sans-serif; font-size: 16px; font-weight: 700; fill: #1d4ed8; }
+      .line { stroke: #111827; stroke-width: 2.6; fill: none; }
+      .dash { stroke: #6b7280; stroke-width: 2.2; fill: none; stroke-dasharray: 7 6; }
+      .relLabel { font-family: Arial, Helvetica, sans-serif; font-size: 15px; font-weight: 700; fill: #111827; }
+      .card { font-family: Arial, Helvetica, sans-serif; font-size: 18px; font-weight: 700; fill: #dc2626; }
+      .legendBox { fill: #f9fafb; stroke: #d1d5db; stroke-width: 1.5; rx: 8; }
+      .legendText { font-family: Arial, Helvetica, sans-serif; font-size: 14px; fill: #374151; }
+    </style>
+
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#111827" flood-opacity="0.13"/>
+    </filter>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#111827"/>
+    </marker>
+  </defs>
+
+  <rect class="page" width="1400" height="900"/>
+
+  <text class="title" x="700" y="54" text-anchor="middle">PlacementX Database ER Diagram</text>
+  <text class="subtitle" x="700" y="83" text-anchor="middle">Entity relationships for the Placement Cell Management System</text>
+
+  <!-- USER -->
+  <rect class="entity" x="90" y="170" width="330" height="395"/>
+  <rect class="entityHeader hUser" x="90" y="170" width="330" height="62"/>
+  <text class="headerText" x="255" y="209" text-anchor="middle">USER</text>
+  <text class="section" x="120" y="263">PRIMARY DETAILS</text>
+  <text class="key" x="120" y="293">PK  _id</text>
+  <text class="field" x="120" y="323">name</text>
+  <text class="field" x="120" y="353">email</text>
+  <text class="field" x="120" y="383">password</text>
+  <text class="field" x="120" y="413">role</text>
+  <text class="section" x="120" y="453">PROFILE DETAILS</text>
+  <text class="field" x="120" y="483">studentProfile</text>
+  <text class="field" x="120" y="513">recruiterProfile</text>
+  <text class="field" x="120" y="543">blacklist</text>
+
+  <!-- JOB -->
+  <rect class="entity" x="980" y="170" width="330" height="395"/>
+  <rect class="entityHeader hJob" x="980" y="170" width="330" height="62"/>
+  <text class="headerText" x="1145" y="209" text-anchor="middle">JOB</text>
+  <text class="section" x="1010" y="263">JOB DETAILS</text>
+  <text class="key" x="1010" y="293">PK  _id</text>
+  <text class="fk" x="1010" y="323">FK  recruiter → User</text>
+  <text class="field" x="1010" y="353">title</text>
+  <text class="field" x="1010" y="383">companyName</text>
+  <text class="field" x="1010" y="413">description</text>
+  <text class="field" x="1010" y="443">skills, criteria</text>
+  <text class="field" x="1010" y="473">minCgpa</text>
+  <text class="field" x="1010" y="503">status</text>
+  <text class="field" x="1010" y="533">deadline</text>
+
+  <!-- APPLICATION -->
+  <rect class="entity" x="535" y="155" width="330" height="425"/>
+  <rect class="entityHeader hApplication" x="535" y="155" width="330" height="62"/>
+  <text class="headerText" x="700" y="194" text-anchor="middle">APPLICATION</text>
+  <text class="section" x="565" y="248">APPLICATION LINKS</text>
+  <text class="key" x="565" y="278">PK  _id</text>
+  <text class="fk" x="565" y="308">FK  user → User</text>
+  <text class="fk" x="565" y="338">FK  job → Job</text>
+  <text class="fk" x="565" y="368">FK  recruiter → User</text>
+  <text class="section" x="565" y="408">APPLICATION DATA</text>
+  <text class="field" x="565" y="438">status</text>
+  <text class="field" x="565" y="468">matchScore</text>
+  <text class="field" x="565" y="498">matchedTerms</text>
+  <text class="field" x="565" y="528">coverNote</text>
+  <text class="field" x="565" y="558">createdAt, updatedAt</text>
+
+  <!-- NOTIFICATION -->
+  <rect class="entity" x="535" y="660" width="330" height="190"/>
+  <rect class="entityHeader hNotification" x="535" y="660" width="330" height="62"/>
+  <text class="headerText" x="700" y="699" text-anchor="middle">NOTIFICATION</text>
+  <text class="key" x="565" y="753">PK  _id</text>
+  <text class="fk" x="565" y="783">FK  recipient → User</text>
+  <text class="fk" x="565" y="813">FK  metadata.job → Job</text>
+  <text class="fk" x="565" y="843">FK  metadata.application → Application</text>
+
+  <!-- USER to APPLICATION -->
+  <path class="line" d="M420 325 L535 325" marker-end="url(#arrow)"/>
+  <rect class="page" x="446" y="294" width="65" height="24"/>
+  <text class="relLabel" x="478" y="312" text-anchor="middle">applies</text>
+  <text class="card" x="432" y="318">1</text>
+  <text class="card" x="516" y="318">N</text>
+
+  <!-- USER to JOB -->
+  <path class="line" d="M420 505 C545 625, 855 625, 980 505" marker-end="url(#arrow)"/>
+  <rect class="page" x="639" y="604" width="122" height="24"/>
+  <text class="relLabel" x="700" y="622" text-anchor="middle">recruiter posts</text>
+  <text class="card" x="436" y="520">1</text>
+  <text class="card" x="956" y="520">N</text>
+
+  <!-- JOB to APPLICATION -->
+  <path class="line" d="M980 325 L865 325" marker-end="url(#arrow)"/>
+  <rect class="page" x="895" y="294" width="58" height="24"/>
+  <text class="relLabel" x="924" y="312" text-anchor="middle">has</text>
+  <text class="card" x="958" y="318">1</text>
+  <text class="card" x="882" y="318">N</text>
+
+  <!-- APPLICATION to NOTIFICATION -->
+  <path class="line" d="M700 580 L700 660" marker-end="url(#arrow)"/>
+  <rect class="page" x="716" y="611" width="84" height="24"/>
+  <text class="relLabel" x="758" y="629" text-anchor="middle">generates</text>
+  <text class="card" x="714" y="604">1</text>
+  <text class="card" x="714" y="654">N</text>
+
+  <!-- USER to NOTIFICATION -->
+  <path class="dash" d="M255 565 C310 750, 420 783, 535 783" marker-end="url(#arrow)"/>
+  <rect class="page" x="315" y="744" width="84" height="24"/>
+  <text class="relLabel" x="357" y="762" text-anchor="middle">receives</text>
+  <text class="card" x="273" y="587">1</text>
+  <text class="card" x="516" y="776">N</text>
+
+  <!-- JOB to NOTIFICATION -->
+  <path class="dash" d="M1145 565 C1090 750, 980 813, 865 813" marker-end="url(#arrow)"/>
+  <rect class="page" x="1002" y="764" width="90" height="24"/>
+  <text class="relLabel" x="1047" y="782" text-anchor="middle">related to</text>
+  <text class="card" x="1128" y="587">1</text>
+  <text class="card" x="881" y="806">N</text>
+
+  <!-- Legend -->
+  <rect class="legendBox" x="90" y="720" width="330" height="105"/>
+  <text class="legendText" x="112" y="750">PK = Primary Key</text>
+  <text class="legendText" x="112" y="778">FK = Foreign Key</text>
+  <text class="legendText" x="112" y="806">1:N = One record relates to many records</text>
+
+  <text class="subtitle" x="700" y="880" text-anchor="middle">Note: USER stores admin, student, and recruiter records using the role field.</text>
+</svg>

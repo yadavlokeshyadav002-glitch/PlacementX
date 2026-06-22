@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1123" height="794" viewBox="0 0 1123 794">
+  <defs>
+    <style>
+      .page { fill: #ffffff; }
+      .title { font: 700 28px Arial, Helvetica, sans-serif; fill: #111827; }
+      .subtitle { font: 400 14px Arial, Helvetica, sans-serif; fill: #4b5563; }
+      .entity { fill: #f8fafc; stroke: #1f2937; stroke-width: 2; rx: 8; }
+      .header { fill: #0f766e; }
+      .headerText { font: 700 18px Arial, Helvetica, sans-serif; fill: #ffffff; }
+      .field { font: 400 13px Arial, Helvetica, sans-serif; fill: #111827; }
+      .pk { font: 700 13px Arial, Helvetica, sans-serif; fill: #111827; }
+      .fk { font: 700 13px Arial, Helvetica, sans-serif; fill: #0369a1; }
+      .line { stroke: #374151; stroke-width: 2.2; fill: none; }
+      .label { font: 700 13px Arial, Helvetica, sans-serif; fill: #374151; }
+      .note { font: 400 12px Arial, Helvetica, sans-serif; fill: #6b7280; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#374151"/>
+    </marker>
+  </defs>
+
+  <rect class="page" x="0" y="0" width="1123" height="794"/>
+  <text class="title" x="561.5" y="48" text-anchor="middle">PlacementX Database ER Diagram</text>
+  <text class="subtitle" x="561.5" y="72" text-anchor="middle">Main MongoDB collections, key fields, and relationships</text>
+
+  <!-- USER -->
+  <rect class="entity" x="52" y="122" width="292" height="300"/>
+  <rect class="header" x="52" y="122" width="292" height="42" rx="8"/>
+  <text class="headerText" x="198" y="149" text-anchor="middle">USER</text>
+  <text class="pk" x="72" y="190">PK  _id : ObjectId</text>
+  <text class="field" x="72" y="214">name : String</text>
+  <text class="field" x="72" y="238">email : String, unique</text>
+  <text class="field" x="72" y="262">password : String</text>
+  <text class="field" x="72" y="286">role : admin | user | recruiter</text>
+  <text class="field" x="72" y="310">profileCompleted : Boolean</text>
+  <text class="field" x="72" y="334">studentProfile : Object</text>
+  <text class="field" x="72" y="358">recruiterProfile : Object</text>
+  <text class="field" x="72" y="382">blacklist : Object</text>
+  <text class="field" x="72" y="406">createdAt, updatedAt : Date</text>
+
+  <!-- JOB -->
+  <rect class="entity" x="779" y="122" width="292" height="300"/>
+  <rect class="header" x="779" y="122" width="292" height="42" rx="8"/>
+  <text class="headerText" x="925" y="149" text-anchor="middle">JOB</text>
+  <text class="pk" x="799" y="190">PK  _id : ObjectId</text>
+  <text class="fk" x="799" y="214">FK  recruiter : User._id</text>
+  <text class="field" x="799" y="238">title : String</text>
+  <text class="field" x="799" y="262">companyName : String</text>
+  <text class="field" x="799" y="286">description : String</text>
+  <text class="field" x="799" y="310">jobType : String</text>
+  <text class="field" x="799" y="334">skills, criteria : Array</text>
+  <text class="field" x="799" y="358">minCgpa : Number</text>
+  <text class="field" x="799" y="382">status : open | closed</text>
+  <text class="field" x="799" y="406">deadline : Date</text>
+
+  <!-- APPLICATION -->
+  <rect class="entity" x="416" y="260" width="292" height="278"/>
+  <rect class="header" x="416" y="260" width="292" height="42" rx="8"/>
+  <text class="headerText" x="562" y="287" text-anchor="middle">APPLICATION</text>
+  <text class="pk" x="436" y="328">PK  _id : ObjectId</text>
+  <text class="fk" x="436" y="352">FK  user : User._id</text>
+  <text class="fk" x="436" y="376">FK  job : Job._id</text>
+  <text class="fk" x="436" y="400">FK  recruiter : User._id</text>
+  <text class="field" x="436" y="424">status : applied | shortlisted</text>
+  <text class="field" x="436" y="448">rejected | selected</text>
+  <text class="field" x="436" y="472">matchScore : Number</text>
+  <text class="field" x="436" y="496">matchedTerms : Array</text>
+  <text class="field" x="436" y="520">coverNote : String</text>
+
+  <!-- NOTIFICATION -->
+  <rect class="entity" x="416" y="586" width="292" height="172"/>
+  <rect class="header" x="416" y="586" width="292" height="42" rx="8"/>
+  <text class="headerText" x="562" y="613" text-anchor="middle">NOTIFICATION</text>
+  <text class="pk" x="436" y="654">PK  _id : ObjectId</text>
+  <text class="fk" x="436" y="678">FK  recipient : User._id</text>
+  <text class="fk" x="436" y="702">FK  metadata.job : Job._id</text>
+  <text class="fk" x="436" y="726">FK  metadata.application : Application._id</text>
+  <text class="field" x="436" y="750">type, title, message, read</text>
+
+  <!-- Relationships -->
+  <path class="line" d="M344 214 C470 168, 653 168, 779 214" marker-end="url(#arrow)"/>
+  <text class="label" x="562" y="172" text-anchor="middle">Recruiter posts many jobs</text>
+
+  <path class="line" d="M344 350 L416 350" marker-end="url(#arrow)"/>
+  <text class="label" x="380" y="335" text-anchor="middle">Student applies</text>
+
+  <path class="line" d="M779 372 L708 372" marker-end="url(#arrow)"/>
+  <text class="label" x="744" y="357" text-anchor="middle">Job has applications</text>
+
+  <path class="line" d="M562 538 L562 586" marker-end="url(#arrow)"/>
+  <text class="label" x="590" y="566">Application creates notification</text>
+
+  <path class="line" d="M344 406 C365 630, 390 678, 416 678" marker-end="url(#arrow)"/>
+  <text class="label" x="252" y="575">User receives notifications</text>
+
+  <path class="line" d="M779 406 C736 554, 725 702, 708 702" marker-end="url(#arrow)"/>
+  <text class="label" x="820" y="585">Job related notifications</text>
+
+  <!-- Cardinalities -->
+  <text class="note" x="356" y="203">1</text>
+  <text class="note" x="759" y="203">N</text>
+  <text class="note" x="356" y="344">1</text>
+  <text class="note" x="398" y="344">N</text>
+  <text class="note" x="760" y="366">1</text>
+  <text class="note" x="718" y="366">N</text>
+  <text class="note" x="573" y="556">1</text>
+  <text class="note" x="573" y="582">N</text>
+
+  <text class="note" x="52" y="776">Note: USER stores both student and recruiter profile details according to role. APPLICATION connects Student, Job, and Recruiter.</text>
+</svg>

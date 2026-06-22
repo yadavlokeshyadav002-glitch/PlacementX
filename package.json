@@ -1,0 +1,19 @@
+{
+  "name": "placementx",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace server\" \"npm run dev --workspace client\"",
+    "install:all": "npm install --workspaces",
+    "seed:admin": "npm run seed:admin --workspace server",
+    "seed:demo": "npm run seed:jobs --workspace server",
+    "start": "npm run start --workspace server"
+  },
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

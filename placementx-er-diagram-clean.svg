@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="820" viewBox="0 0 1280 820">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font: 700 32px Arial, Helvetica, sans-serif; fill: #111827; }
+      .small { font: 400 15px Arial, Helvetica, sans-serif; fill: #4b5563; }
+      .box { fill: #f9fafb; stroke: #111827; stroke-width: 2.2; rx: 10; }
+      .head-user { fill: #0f766e; }
+      .head-job { fill: #2563eb; }
+      .head-app { fill: #7c3aed; }
+      .head-note { fill: #b45309; }
+      .headText { font: 700 20px Arial, Helvetica, sans-serif; fill: #ffffff; }
+      .field { font: 400 16px Arial, Helvetica, sans-serif; fill: #111827; }
+      .key { font: 700 16px Arial, Helvetica, sans-serif; fill: #111827; }
+      .fk { font: 700 16px Arial, Helvetica, sans-serif; fill: #1d4ed8; }
+      .rel { stroke: #111827; stroke-width: 2.5; fill: none; }
+      .relText { font: 700 15px Arial, Helvetica, sans-serif; fill: #111827; }
+      .cardinality { font: 700 18px Arial, Helvetica, sans-serif; fill: #dc2626; }
+      .note { font: 400 14px Arial, Helvetica, sans-serif; fill: #374151; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#111827"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1280" height="820"/>
+  <text class="title" x="640" y="46" text-anchor="middle">PlacementX Entity Relationship Diagram</text>
+  <text class="small" x="640" y="73" text-anchor="middle">MongoDB Collections: User, Job, Application, and Notification</text>
+
+  <!-- USER -->
+  <rect class="box" x="70" y="150" width="295" height="310"/>
+  <rect class="head-user" x="70" y="150" width="295" height="52" rx="10"/>
+  <text class="headText" x="217.5" y="184" text-anchor="middle">USER</text>
+  <text class="key" x="95" y="235">PK  _id</text>
+  <text class="field" x="95" y="265">name</text>
+  <text class="field" x="95" y="295">email</text>
+  <text class="field" x="95" y="325">password</text>
+  <text class="field" x="95" y="355">role</text>
+  <text class="field" x="95" y="385">studentProfile</text>
+  <text class="field" x="95" y="415">recruiterProfile</text>
+  <text class="field" x="95" y="445">blacklist</text>
+
+  <!-- JOB -->
+  <rect class="box" x="915" y="150" width="295" height="310"/>
+  <rect class="head-job" x="915" y="150" width="295" height="52" rx="10"/>
+  <text class="headText" x="1062.5" y="184" text-anchor="middle">JOB</text>
+  <text class="key" x="940" y="235">PK  _id</text>
+  <text class="fk" x="940" y="265">FK  recruiter</text>
+  <text class="field" x="940" y="295">title</text>
+  <text class="field" x="940" y="325">companyName</text>
+  <text class="field" x="940" y="355">description</text>
+  <text class="field" x="940" y="385">skills, criteria</text>
+  <text class="field" x="940" y="415">minCgpa</text>
+  <text class="field" x="940" y="445">status, deadline</text>
+
+  <!-- APPLICATION -->
+  <rect class="box" x="492.5" y="150" width="295" height="310"/>
+  <rect class="head-app" x="492.5" y="150" width="295" height="52" rx="10"/>
+  <text class="headText" x="640" y="184" text-anchor="middle">APPLICATION</text>
+  <text class="key" x="517.5" y="235">PK  _id</text>
+  <text class="fk" x="517.5" y="265">FK  user</text>
+  <text class="fk" x="517.5" y="295">FK  job</text>
+  <text class="fk" x="517.5" y="325">FK  recruiter</text>
+  <text class="field" x="517.5" y="355">status</text>
+  <text class="field" x="517.5" y="385">matchScore</text>
+  <text class="field" x="517.5" y="415">matchedTerms</text>
+  <text class="field" x="517.5" y="445">coverNote</text>
+
+  <!-- NOTIFICATION -->
+  <rect class="box" x="492.5" y="560" width="295" height="210"/>
+  <rect class="head-note" x="492.5" y="560" width="295" height="52" rx="10"/>
+  <text class="headText" x="640" y="594" text-anchor="middle">NOTIFICATION</text>
+  <text class="key" x="517.5" y="645">PK  _id</text>
+  <text class="fk" x="517.5" y="675">FK  recipient</text>
+  <text class="fk" x="517.5" y="705">FK  metadata.job</text>
+  <text class="fk" x="517.5" y="735">FK  metadata.application</text>
+  <text class="field" x="517.5" y="765">type, title, message, read</text>
+
+  <!-- Relations -->
+  <path class="rel" d="M365 235 C420 205, 437 205, 492.5 235" marker-end="url(#arrow)"/>
+  <text class="relText" x="428" y="198" text-anchor="middle">applies</text>
+  <text class="cardinality" x="377" y="226">1</text>
+  <text class="cardinality" x="470" y="226">N</text>
+
+  <path class="rel" d="M365 385 C430 495, 430 635, 492.5 675" marker-end="url(#arrow)"/>
+  <text class="relText" x="332" y="610" text-anchor="middle">receives</text>
+  <text class="cardinality" x="375" y="400">1</text>
+  <text class="cardinality" x="470" y="660">N</text>
+
+  <path class="rel" d="M365 325 C530 505, 750 505, 915 325" marker-end="url(#arrow)"/>
+  <text class="relText" x="640" y="520" text-anchor="middle">recruiter posts</text>
+  <text class="cardinality" x="375" y="340">1</text>
+  <text class="cardinality" x="890" y="340">N</text>
+
+  <path class="rel" d="M787.5 295 C842 260, 861 260, 915 295" marker-end="url(#arrow)"/>
+  <text class="relText" x="851" y="252" text-anchor="middle">for job</text>
+  <text class="cardinality" x="800" y="286">N</text>
+  <text class="cardinality" x="890" y="286">1</text>
+
+  <path class="rel" d="M640 460 L640 560" marker-end="url(#arrow)"/>
+  <text class="relText" x="680" y="515">generates</text>
+  <text class="cardinality" x="654" y="485">1</text>
+  <text class="cardinality" x="654" y="548">N</text>
+
+  <path class="rel" d="M915 415 C855 545, 845 700, 787.5 705" marker-end="url(#arrow)"/>
+  <text class="relText" x="930" y="625">related to</text>
+  <text class="cardinality" x="895" y="430">1</text>
+  <text class="cardinality" x="800" y="695">N</text>
+
+  <!-- Footer notes -->
+  <text class="note" x="70" y="798">PK = Primary Key, FK = Foreign Key.  1:N means one record can be connected with many records.</text>
+</svg>
